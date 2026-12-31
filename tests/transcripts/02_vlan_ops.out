@@ -1,0 +1,41 @@
+HP ProCurve Switch 6108# HP ProCurve Switch 6108(config)# HP ProCurve Switch 6108(vlan-2)# HP ProCurve Switch 6108(vlan-2)# HP ProCurve Switch 6108(vlan-2)# HP ProCurve Switch 6108(config)# VLAN still has ports assigned
+HP ProCurve Switch 6108(config)# HP ProCurve Switch 6108# Ambiguous input: vl (vlan, vlans)
+HP ProCurve Switch 6108# Status and Counters - VLAN Information
+
+  Maximum VLANs to support : 8
+  Primary VLAN : DEFAULT_VLAN
+  Management VLAN :
+
+  802.1Q VLAN ID Name         Status       Voice Jumbo
+  -------------- ------------ ------------ ----- -----
+  1              DEFAULT_VLAN Port-based   No    No
+  2              VLAN2        Port-based   No    No
+HP ProCurve Switch 6108# Status and Counters - VLAN Information - VLAN 2
+
+  VLAN ID : 2
+  Name : VLAN2
+  Status : Static
+  Unknown VLAN : Learn
+
+  Port Mode         Unknown VLAN Status
+  ---- ------------ ------------ -----
+  1    No           Learn        Up
+  2    Tagged       Learn        Up
+  3    Untagged     Learn        Up
+  4    No           Learn        Up
+  5    No           Learn        Down
+  6    No           Learn        Down
+  7    No           Learn        Down
+  8    No           Learn        Down
+HP ProCurve Switch 6108# vlan 1
+   name "DEFAULT_VLAN"
+   no untagged 3
+   untagged 1-2,4-8
+   ip address dhcp-bootp
+   exit
+vlan 2
+   name "VLAN2"
+   untagged 3
+   tagged 2
+   exit
+HP ProCurve Switch 6108# Do you want to save current configuration [y/n]? 

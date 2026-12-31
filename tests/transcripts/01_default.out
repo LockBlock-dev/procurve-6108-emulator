@@ -1,0 +1,26 @@
+HP ProCurve Switch 6108# Status and Counters - VLAN Information
+
+  Maximum VLANs to support : 8
+  Primary VLAN : DEFAULT_VLAN
+  Management VLAN :
+
+  802.1Q VLAN ID Name         Status       Voice Jumbo
+  -------------- ------------ ------------ ----- -----
+  1              DEFAULT_VLAN Port-based   No    No
+HP ProCurve Switch 6108# vlan 1
+   name "DEFAULT_VLAN"
+   untagged 1-8
+   ip address dhcp-bootp
+   exit
+HP ProCurve Switch 6108# vlan 1
+   name "DEFAULT_VLAN"
+   untagged 1-8
+   ip address dhcp-bootp
+   exit
+HP ProCurve Switch 6108# Invalid input: startup-config
+HP ProCurve Switch 6108# vlan 1
+   name "DEFAULT_VLAN"
+   untagged 1-8
+   ip address dhcp-bootp
+   exit
+HP ProCurve Switch 6108# Do you want to save current configuration [y/n]? 

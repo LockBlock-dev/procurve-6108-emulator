@@ -1,0 +1,13 @@
+conf
+vlan 2
+untagged 3
+tagged 2
+exit
+no vlan 2
+exit
+sh vl
+sh vlans
+show vlan 2
+show running-config
+exit
+n

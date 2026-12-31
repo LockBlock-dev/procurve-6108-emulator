@@ -1,0 +1,5 @@
+build/
+config/
+compile_commands.json
+AGENTS.md
+PLAN.md

@@ -1,0 +1,7 @@
+show vlans
+show running-config
+show config
+show startup-config
+sh ru
+exit
+n

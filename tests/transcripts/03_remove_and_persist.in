@@ -1,0 +1,15 @@
+conf
+vlan 10
+untagged 1,4
+no untagged 1
+exit
+exit
+show running-config
+conf
+wr me
+erase startup-config
+n
+exit
+show config
+exit
+n
