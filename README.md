@@ -113,7 +113,6 @@ The `Backend` interface has two implementations:
 
 ## Open verification items
 
-- FreeBSD 14.3 VM validation: run the generated `ngctl` graph and VLAN 2 isolation/trunk ping matrix inside the switch jail.
 - Hardware output diff: capture real 6108 outputs for `show vlans`, `show vlan <id>`, `show running-config`, `show config`, boot banner, save prompt, and error messages, then adjust renderer string constants in `src/render.cpp` if needed.
 
 ## License
