@@ -108,7 +108,7 @@ To perform a host-side factory reset (equivalent to the hardware Reset+Clear but
 ## Backend
 
 The `Backend` interface has two implementations:
-- `NetgraphBackend`: builds deterministic `ngctl` argv sequences (executed via `fork`/`execvp` on FreeBSD, no shell interpolation). Each port gets a 100 Mbit/s `ng_pipe` (`bandwidth=100000000`, `fifo=1`, `droptail=1`, `queuelen=50`, `delay=-1`, auto +24 B overhead) feeding an `ng_vlan` node wired to one `ng_bridge` per VLAN domain (`nomatch` for untagged, `addfilter` for tagged).
+- `NetgraphBackend`: builds deterministic `ngctl` argv sequences (executed via `fork`/`execvp` on FreeBSD, no shell interpolation). Each port gets a 100 Mbit/s `ng_pipe` (`bandwidth=100000000`, `fifo=1`, `droptail=1`, default queue length 50, auto +24 B overhead) feeding an `ng_vlan` node wired to one `ng_bridge` per VLAN domain (`nomatch` for untagged, `addfilter` for tagged), anchored to the first member port's `ng_vlan` node so bridges persist across `ngctl` exits. Preload `ng_ether` on the FreeBSD host before starting the jail.
 - `MockBackend`: records every generated argv batch for host unit and transcript tests.
 
 ## Open verification items

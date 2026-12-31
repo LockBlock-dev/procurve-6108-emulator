@@ -130,6 +130,19 @@ void test_netgraph_backend() {
     check(joined.find("vlan2_br") != std::string::npos, "vlan 2 bridge created");
     check(joined.find("addfilter") != std::string::npos, "tagged filter added");
     check(joined.find("nomatch") != std::string::npos, "untagged nomatch hook connected");
+    check(joined.find("mkpeer . bridge") == std::string::npos,
+          "bridges must not anchor to ephemeral ngctl socket");
+    check(joined.find("qin_size_limit") == std::string::npos,
+          "qin_size_limit omitted for FreeBSD 14.3 compatibility");
+
+    // Ensure no duplicate addfilter for the same (port, vlan) pair.
+    std::set<std::string> seen_filters;
+    for (const auto& cmd : mock.recorded_batches().back()) {
+        if (cmd.size() >= 5 && cmd[1] == "msg" && cmd[3] == "addfilter") {
+            const std::string key = cmd[2] + " " + cmd[4];
+            check(seen_filters.insert(key).second, "no duplicate addfilter: " + key);
+        }
+    }
 }
 
 void test_persistence_across_restart() {
